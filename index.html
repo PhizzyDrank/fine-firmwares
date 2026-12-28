@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A personal project: unofficial firmware for the Yaesu FTX-1 and FTM-510D. Nothing is uploaded.">
+<title>KN0ME: unofficial firmware for the Yaesu FTX-1 and FTM-510D</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top wrap"><div class="me"><b>KN0ME's Fine Firmwares</b>
+<p><a href="https://www.qrz.com/db/KN0ME" target="_blank" rel="noreferrer">KN0ME on QRZ</a> <a href="mailto:q.bongiovanni@gmail.com">Contact me</a></p></div>
+<fieldset class="radios"><legend>Which radio do you have?</legend>
+<label><input type="radio" name="radio" value="ftx-1" checked><svg viewBox="0 0 40 44" aria-hidden="true"><path class="o" d="M20 2 37.3 12v20L20 42 2.7 32V12z"/><path d="M20 2v7.6M2.7 12 20 9.6 37.3 12 30.7 28.2 20 42 9.3 28.2zM9.3 28.2 2.7 32M30.7 28.2l6.6 3.8"/><path class="f" d="M20 9.6 30.7 28.2H9.3z"/></svg>FTX-1</label>
+<label><input type="radio" name="radio" value="ftm-510d"><svg viewBox="0 0 40 44" aria-hidden="true"><path class="o" d="M20 2 37.3 12v20L20 42 2.7 32V12z"/><path d="M20 2v7.6M2.7 12 20 9.6 37.3 12 30.7 28.2 20 42 9.3 28.2zM9.3 28.2 2.7 32M30.7 28.2l6.6 3.8"/><path class="f" d="M20 9.6 30.7 28.2H9.3z"/></svg>FTM-510D</label>
+</fieldset></header>
+<main>
+<div data-radio="ftx-1">
+<section class="hero">
+<div class="wrap"><div class="say"><h1>The FTX-1, as it should have been.</h1>
+<ul>
+<li>Three more meter styles</li>
+<li>18 color themes</li>
+<li>Band names and a band map</li>
+<li>One settings list with full names</li>
+<li>Large channel names</li>
+<li>Microphone test</li>
+<li>44 symbols for your call sign</li>
+<li>Voice leveling and busy channel lockout</li>
+<li>Wider receive range</li>
+<li>DMR, NXDN and P25 receive (maybe)</li>
+</ul><button type="button" class="go">Add your files</button></div>
+<img src="pictures/ftx-1/transmitting.png" width="800" height="480" alt="The FTX-1 screen while transmitting, with bars for power and audio"></div>
+</section>
+</div>
+<div data-radio="ftm-510d" hidden>
+<section class="hero sq">
+<div class="wrap"><div class="say"><h1>The FTM-510D, the way it should be.</h1>
+<p>The FTX-1 mod, but smaller.</p>
+<ul>
+<li>36 frequency colors</li>
+<li>A color for each receiver</li>
+<li>Large channel names</li>
+<li>Busy channel lockout</li>
+<li>Everything drawn at native resolution</li>
+<li>A better single frequency mode</li>
+<li>44 symbols for your call sign</li>
+<li>Menu names in plain words, so you don't have to RTFM</li>
+<li>Every setup item explained</li>
+<li>Overhauled UI</li>
+</ul><button type="button" class="go">Add your files</button></div>
+<img class="px" src="pictures/ftm-510d/two-colors.png" width="640" height="480" alt="FTM-510D with a different color for each receiver"></div>
+</section>
+</div>
+<div class="risk">
+<div class="wrap"><div>
+<p><b>Unofficial. Use at your own risk.</b> Yaesu didn't make this, and its terms don't allow it. A failed update can damage your radio. You're very naughty for modifying something you own. This firmware should not be enjoyed by anyone.</p>
+<p class="why">I set out to make the perfect radios for myself. Eventually, it got to a point that I knew I should share this with the rest of the ham radio community, to anyone who's interested. Feel free to use and modify this however you want, just keep it legal.</p></div>
+<div data-radio="ftx-1"><b>Experimental features:</b>
+<ul>
+<li>DMR, NXDN and P25 receive: testers needed!</li>
+<li>Receiving on 174-400 and 470-1392 MHz, but the radio's filters weren't made for it</li>
+<li>LEVEL, the voice leveler: it may bring up hiss on weak signals</li>
+<li>Symbols sent over C4FM: repeaters may not pass them on</li>
+</ul>
+<p>It also transmits outside the ham bands: 30 kHz-75 MHz, 136-174 MHz and 430-470 MHz. Stay within your license.</p></div>
+<div data-radio="ftm-510d" hidden>
+<p><b>Only for radios marked MAIN=EXP.</b> Step 5 shows where to check.</p>
+<ul>
+<li>Receives 21-999.99 MHz, but the radio's filters were made for 108-550</li>
+<li>Symbols sent over C4FM, for other weirdos with this firmware</li>
+<li>Voice leveler, so quiet and loud people come out about the same. Off until you turn it on</li>
+</ul>
+<p>It can also transmit outside the ham bands: 137-174 MHz and 400-480 MHz. Stay within your license.</p></div></div></div>
+
+<div data-radio="ftx-1" class="tour">
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Meters</h2>
+<p>Poke and hold the meter to switch, or change it in setup.</p></div>
+<div class="three gapped">
+<figure>
+<img src="pictures/ftx-1/meter-numbers.png" width="800" height="480" alt="Signal strength as numbers" decoding="async">
+<figcaption><b>Numbers</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/meter-curve.png" width="800" height="480" alt="A curved signal meter" decoding="async">
+<figcaption><b>Curve</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/meter-bar.png" width="800" height="480" alt="A bar signal meter" decoding="async">
+<figcaption><b>Bar</b> </figcaption></figure></div>
+<p class="cap sub"><b>Transmitting</b> Shows power, SWR and audio together!</p><div class="three gapped">
+<img src="pictures/ftx-1/transmitting-numbers.png" width="400" height="187" alt="Transmitting, number meter" decoding="async">
+<img src="pictures/ftx-1/transmitting-curve.png" width="400" height="187" alt="Transmitting, curved meter" decoding="async">
+<img src="pictures/ftx-1/transmitting-bar.png" width="400" height="187" alt="Transmitting, with problems in red" decoding="async"></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Colors</h2>
+<p>18 themes, or set each element yourself.</p></div>
+<div class="three">
+<img src="pictures/ftx-1/theme-red.png" width="800" height="480" alt="The main screen in red" decoding="async">
+<img src="pictures/ftx-1/theme-neon.png" width="800" height="480" alt="The main screen in blue, purple and yellow" decoding="async">
+<img src="pictures/ftx-1/theme-forest.png" width="800" height="480" alt="The main screen in green" decoding="async"></div><div class="two">
+<figure>
+<img src="pictures/ftx-1/frequency-colors.png" width="800" height="480" alt="Thirty colors for the frequency" decoding="async">
+<figcaption><b>Frequency</b> 30 colors, 20 of them fades.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/signal-colors.png" width="800" height="480" alt="Eighteen color sets for the signal display" decoding="async">
+<figcaption><b>Signal display</b> 18 color sets.</figcaption></figure></div><div class="two gap">
+<figure>
+<img src="pictures/ftx-1/text-colors.png" width="800" height="480" alt="Fifteen text colors" decoding="async">
+<figcaption><b>UI Text</b> 15 colors.</figcaption></figure>
+<figure class="stack">
+<img src="pictures/ftx-1/sound-aurora.png" width="800" height="102" alt="The sound display in blue" decoding="async">
+<img src="pictures/ftx-1/sound-neon.png" width="800" height="102" alt="The sound display in yellow" decoding="async">
+<img src="pictures/ftx-1/sound-toxic.png" width="800" height="102" alt="The sound display in red" decoding="async">
+<figcaption><b>Sound display</b> 18 color sets... And the light around the dial has 14 colors now!</figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Band names and map</h2>
+<p>The signal display labels the band and what's near your frequency!</p></div>
+<div class="big2 even">
+<figure>
+<img src="pictures/ftx-1/band-map.png" width="800" height="480" alt="The 6 meter band with a band map and labels for FT8, Morse code, voice, digital and others" decoding="async">
+<figcaption><b>Band map</b> Marks popular spots, like FT8 and slow-scan TV. Warns in red if you transmit outside US Extra limits.</figcaption></figure><div>
+<figure class="strip">
+<img src="pictures/ftx-1/background-yaesu.png" width="800" height="160" alt="The YAESU background" decoding="async">
+<figcaption>YAESU</figcaption></figure>
+<figure class="strip">
+<img src="pictures/ftx-1/background-quiet.png" width="800" height="160" alt="The QUIET background" decoding="async">
+<figcaption>QUIET</figcaption></figure>
+<figure class="strip">
+<img src="pictures/ftx-1/background-horizon.png" width="800" height="160" alt="The HORIZON background" decoding="async">
+<figcaption>HORIZON</figcaption></figure>
+<figure class="strip">
+<img src="pictures/ftx-1/background-open.png" width="800" height="160" alt="The OPEN background" decoding="async">
+<figcaption>OPEN</figcaption></figure>
+<p class="cap"><b>Nine backgrounds for your waterfall</b> Tired of the boring grid?</p></div></div>
+<p class="cap sub"><b>Outside the ham bands</b> Labels for shortwave, aircraft, ships, weather, military and emergency beacons. You can even TX on CB, if you're into that sort of thing.</p><div class="two">
+<img src="pictures/ftx-1/outside-ham-bands-1.png" width="800" height="492" alt="Labels for shortwave, aircraft, ships and weather radio" decoding="async">
+<img src="pictures/ftx-1/outside-ham-bands-2.png" width="800" height="492" alt="Labels for aircraft, land mobile, military aircraft and emergency beacons" decoding="async"></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>The strip above the signals</h2>
+<p>I call them widgets.</p></div>
+<div class="lines">
+<figure>
+<img src="pictures/ftx-1/last-transmission.png" width="582" height="40" alt="Earth, Mars, and a distance of 629 thousand kilometers" decoding="async">
+<figcaption><b>Last transmission</b> How far the signal has traveled since you started talking. The scale ends at Mars, after about 3 minutes.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/last-24-transmissions.png" width="582" height="40" alt="A trail leaving Earth toward the outer planets" decoding="async">
+<figcaption><b>Last 24 transmissions</b> The same, but on a scale that includes your favorite planets.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/repeater-map.png" width="582" height="40" alt="A band map with a green and a red marker" decoding="async">
+<figcaption><b>Band map</b> On a repeater: green is receive, red is transmit.</figcaption></figure></div>
+<p class="cap sub"><b>Or</b> Your call sign, popular spots, signal gain, or nothing.</p>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Hey, make it your own with these cool glyphs.</h2>
+<p>44 symbols that transmit with your callsign on C4FM (to and from this firmware). They also show up on boot and on your screen.</p></div>
+<img class="glyphs" src="pictures/ftx-1/symbols.png" width="2288" height="480" alt="All 44 symbols, among them a UFO, a gnome, a kraken, an owl, a taco, a twenty-sided die and a frog in a wizard hat" decoding="async"><div class="big2 even">
+<figure>
+<img src="pictures/ftx-1/call-sign.png" width="800" height="480" alt="A twenty-sided die and the call sign KN0ME above the signal display" decoding="async">
+<figcaption><b>Call sign and symbol</b> On the main screen and at start-up. The symbol also goes out with your digital voice (C4FM) calls.</figcaption></figure><div class="low">
+<figure>
+<img src="pictures/ftx-1/channel-name.png" width="800" height="116" alt="A channel name in large letters" decoding="async">
+<figcaption><b>Large channel names</b> If you like letters over numbers.</figcaption></figure></div></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Menus</h2>
+<p>The function knob opens a full-screen list with five tabs and full names. Tap a setting to change it.</p></div>
+<div class="big2">
+<figure>
+<img src="pictures/ftx-1/knob-lock.png" width="800" height="480" alt="The new settings list" decoding="async">
+<figcaption><b>Knob lock</b> Turns off the FUNC knob, so bumping it changes nothing.</figcaption></figure><div>
+<figure>
+<img src="pictures/ftx-1/microphone-test.png" width="800" height="480" alt="The microphone test" decoding="async">
+<figcaption><b>Microphone test</b> Lets you check your audio without transmitting.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/setup.png" width="800" height="480" alt="The new setup menu" decoding="async">
+<figcaption><b>Setup</b> Larger buttons and fewer abbreviations.</figcaption></figure></div></div><div class="two gap">
+<figure>
+<img src="pictures/ftx-1/display-settings.png" width="800" height="480" alt="One page with all display settings" decoding="async">
+<figcaption><b>Display settings</b> Colors, brightness and signals on one page.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/modes.png" width="800" height="480" alt="The mode window" decoding="async">
+<figcaption><b>Modes</b> Sorted by type... with a secret and very untested DMR receive mode</figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Buttons and icons</h2>
+<p>Tweaks for days.</p></div>
+<div class="big2 even">
+<figure>
+<img src="pictures/ftx-1/shortcut-buttons.png" width="800" height="480" alt="The bottom row of buttons, outlined for editing" decoding="async">
+<figcaption><b>Shortcut buttons</b> Four pages along the bottom, with over 70 functions to choose from. Tap the left button for the next page. Hold it, then tap a button to change what it does. From SQ9PD's Mod V5.</figcaption></figure><div>
+<figure>
+<img src="pictures/ftx-1/agc.png" width="708" height="69" alt="Six examples of the AGC button" decoding="async">
+<figcaption><b>AGC</b> Shows how far strong signals are turned down, in dB.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/status-icons.png" width="1072" height="146" alt="Icons for microphone processor, monitor, keyer, break-in and noise filters, and how a digital call came in" decoding="async">
+<figcaption><b>Status icons</b> Also show how a digital call came in: direct, repeater or internet.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/saved-channels.png" width="800" height="116" alt="A channel with its number and name" decoding="async">
+<figcaption><b>Saved channels</b> The top line shows the repeater shift, channel number and name. A minus means you transmit below the frequency shown, a plus above it.</figcaption></figure></div></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Receiving</h2>
+<p>Also receives 174-400 and 470-1392 MHz (except cell phone bands).</p></div>
+<div class="big2 even">
+<figure>
+<img src="pictures/ftx-1/dmr.png" width="800" height="480" alt="The main screen with a DMR call" decoding="async">
+<figcaption><b>DMR, NXDN and P25</b> Digital voice, with caller details. Experimental: who wants to help me test them?</figcaption></figure><div class="low">
+<figure>
+<img src="pictures/ftx-1/above-1000-mhz.png" width="800" height="180" alt="The radio tuned to 1296.100 MHz" decoding="async">
+<figcaption><b>Above 1000 MHz</b> You can tune to your delight, but not the filter's.</figcaption></figure>
+<p class="cap"><b>FM</b> BCLO won't transmit on a busy channel. LEVEL evens out loud and quiet voices.</p></div></div>
+<p class="cap sub"><b>Digital signal quality</b> Three views, each from clean to breaking up. Hold to switch.</p><div class="three gapped">
+<figure>
+<img src="pictures/ftx-1/quality-columns.png" width="764" height="67" alt="COLUMNS: clean, fading and broken" decoding="async">
+<figcaption><b>COLUMNS</b></figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/quality-curve.png" width="764" height="67" alt="CURVE: clean, fading and broken" decoding="async">
+<figcaption><b>CURVE</b></figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/quality-tracks.png" width="764" height="67" alt="TRACKS: clean, fading and broken" decoding="async">
+<figcaption><b>TRACKS</b></figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>The full list</h2>
+<p>The pictures show this firmware running in the simulator, with fake signals. It's much better in person.</p></div>
+<div class="all">
+<section><h4>Meters</h4>
+<ul>
+<li>Three added styles: numbers, curve, bar</li>
+<li>Power, SWR and audio levels together</li>
+<li>Peak hold: tap the meter</li>
+<li>Strong signals in a second color</li>
+<li>Voltage, current and temperature on top</li>
+</ul>
+</section>
+<section><h4>Main screen</h4>
+<ul>
+<li>Redrawn labels and buttons</li>
+<li>Large channel names</li>
+<li>Status icons</li>
+<li>AGC level on its button</li>
+<li>Filter width beside the mode</li>
+<li>Call sign and symbol at start-up and on the screen saver</li>
+<li>Stacked view can be turned off</li>
+<li>Lock covers the FUNC knob too</li>
+<li>Screen can go one step darker</li>
+</ul>
+</section>
+<section><h4>Menus</h4>
+<ul>
+<li>One list, five tabs</li>
+<li>Full names</li>
+<li>Larger setup buttons</li>
+<li>Microphone test</li>
+<li>FUNC knob can be switched off</li>
+<li>Reset a single setting</li>
+<li>The setting you're changing lights up</li>
+<li>Favorites (PMG) show name, signal, sound and last heard</li>
+</ul>
+</section>
+<section><h4>Colors</h4>
+<ul>
+<li>18 themes</li>
+<li>30 for the frequency</li>
+<li>15 for text</li>
+<li>18 for signals</li>
+<li>18 for sound</li>
+<li>14 for the dial light, separate for tuning and saved channels</li>
+</ul>
+</section>
+<section><h4>Signal display</h4>
+<ul>
+<li>Band names and map</li>
+<li>Popular spots marked</li>
+<li>Shortwave, air, marine, military and emergency names</li>
+<li>Red out-of-band warning (US Extra)</li>
+<li>NCDXF beacons: shows which one is on now</li>
+<li>Marks for license limits, round numbers or strongest signals</li>
+<li>Second receiver marked</li>
+<li>Nine backgrounds</li>
+</ul>
+</section>
+<section><h4>FM and digital</h4>
+<ul>
+<li>Busy channel lockout</li>
+<li>Voice leveling, per receiver</li>
+<li>How a digital call arrived</li>
+<li>Error rate and signal picture</li>
+<li>Your symbol sent with C4FM calls</li>
+<li>DMR, NXDN and P25 (experimental)</li>
+</ul>
+</section>
+<section><h4>Bands</h4>
+<ul>
+<li>Receives 174-400 and 470-1392 MHz, except cell phone bands</li>
+<li>CB button</li>
+<li>Wavelength on band buttons</li>
+<li>Band changes on the tap, without the 1-second wait</li>
+</ul>
+</section>
+<section><h4>Fixes</h4>
+<ul>
+<li>Touch and buttons no longer freeze</li>
+<li>Screens that failed to open</li>
+<li>An SD card that stops answering no longer freezes the screen</li>
+<li>Dead buttons behind the mode window</li>
+<li>Microphone equalizer on the FUNC knob</li>
+<li>Signal display draws faster</li>
+</ul>
+</section>
+<section><h4>From SQ9PD's Mod V5</h4>
+<p>An earlier modification, included here.</p>
+<ul>
+<li>Transmits on 30 kHz-75 MHz, 136-174 MHz and 430-470 MHz</li>
+<li>Transmit audio 50-4000 Hz in AM and SSB</li>
+<li>Four pages of shortcut buttons, 70+ functions</li>
+<li>Hold PAGE to change the buttons</li>
+<li>Antenna (SWR) scan. Transmits while measuring</li>
+<li>Signal history: averaging, peak hold, more speeds</li>
+<li>Second needle for peak or average</li>
+<li>Morse code reader shows punctuation, in two text sizes</li>
+<li>Turn faster to tune faster</li>
+<li>Split starts 5 kHz up in SSB, 1 kHz in CW</li>
+<li>More APRS lists and beacon controls</li>
+<li>Channel list wraps around</li>
+<li>Adjustable touch-tone speed</li>
+<li>Clock</li>
+<li>Record button</li>
+<li>Backups include the new settings</li>
+</ul>
+</section>
+</div></div>
+</section>
+</div>
+<div data-radio="ftm-510d" class="tour px" hidden>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>36 color options</h2>
+<p>20 fades and 16 solids. Pick yours!</p></div>
+<div class="three gapped">
+<figure>
+<img src="pictures/ftm-510d/receiver-a.png" width="640" height="480" alt="The first receiver in orange on top, the second in blue and pink below" decoding="async">
+<figcaption><b>One for each receiver</b> So you can tell who's talking at a glance.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/receiver-b.png" width="640" height="480" alt="The second receiver in blue and pink on top, the first in orange below" decoding="async">
+<figcaption><b>They stick</b> Press A/B and each receiver keeps its own color.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/color-menu.png" width="640" height="480" alt="The display menu with FREQ COLOR A set to orange, and a sample of it" decoding="async">
+<figcaption><b>In the menu</b> Each receiver has its own line, and you see the color as you pick.</figcaption></figure></div>
+<figure class="gap">
+<img src="pictures/ftm-510d/fades.png" width="1732" height="728" alt="Twenty fading colors" decoding="async">
+<figcaption><b>Fades</b></figcaption></figure>
+<figure class="gap">
+<img src="pictures/ftm-510d/solids.png" width="1732" height="580" alt="Sixteen solid colors" decoding="async">
+<figcaption><b>Solids</b> Yaesu's white made the cut.</figcaption></figure>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Channels with names</h2>
+<p>TACO EMERGENCY is easier to remember than 144.075.</p></div>
+<div class="two">
+<figure>
+<img src="pictures/ftm-510d/channel-name.png" width="640" height="480" alt="A channel named TACO EMERGENCY in large letters" decoding="async">
+<figcaption><b>Large channel names</b> Up to 16 letters, with the frequency tucked below. Turn on: menu 35, BIG CHANNEL NAME.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/busy-lockout.png" width="640" height="480" alt="Busy Error on a channel in use" decoding="async">
+<figcaption><b>Busy channel lockout</b> Keeps you from talking over someone. Really need to? Press again within 1.5 seconds. Turn on: menu 62, BUSY CH LOCKOUT.</figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Single frequency mode that makes sense</h2>
+<p>One receiver gets the whole screen, and the bottom half earns its keep.</p></div>
+<div class="two">
+<figure>
+<img src="pictures/ftm-510d/channel-bars-before.png" width="640" height="480" alt="Channel 1 on Yaesu's screen: the marker is stuck in the middle and the left half is empty" decoding="async">
+<figcaption><b>Yaesu's way</b> The bars show how strong each of your saved channels is. Your channel always sits in the middle, so on channel 1 half the screen is empty and the rest get pushed off the edge.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/channel-bars-after.png" width="640" height="480" alt="Channel 1 on the new screen: the marker is at the left edge and bars fill the whole width" decoding="async">
+<figcaption><b>Now</b> At either end of your list the marker moves instead of the bars, so you see 21 channels at once, not 11.</figcaption></figure></div><div class="lines gap">
+<figure>
+<img src="pictures/ftm-510d/last-calls.png" width="640" height="480" alt="One receiver on top, with the last four transmissions listed below: KN0ME, FM, BIGFOOT and NESSIE" decoding="async">
+<figcaption><b>Who was that?</b> Hold DISP to swap the bars for the last four transmissions on this frequency, with the callsign on C4FM. The bars show how strong each one was from start to finish, and the one you're hearing now is amber. Hold DISP again to go back.</figcaption></figure></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Yes, the UFO came along</h2>
+<p>The same 44 glyphs as on the FTX-1. Yours shows at start-up and in the top bar, and goes out with your callsign on C4FM.</p></div>
+<img class="glyphs" style="image-rendering:auto" src="pictures/ftx-1/symbols.png" width="2288" height="480" alt="All 44 symbols, among them a UFO, a gnome, a kraken, an owl, a taco, a twenty-sided die and a frog in a wizard hat" decoding="async"><div class="lines">
+<figure>
+<img src="pictures/ftm-510d/symbol-menu.png" width="640" height="480" alt="The MY GLYPH setting with NESSIE chosen" decoding="async">
+<figcaption><b>Choose your own adventure</b> Menu 20, MY GLYPH. It's a UFO until you say otherwise. You can also turn it off.</figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Native resolution, everywhere</h2>
+<p>You have the pixels, why not use them?</p></div>
+<div class="two">
+<figure>
+<img src="pictures/ftm-510d/list-before.png" width="640" height="480" alt="Yaesu's channel list, in blocky letters" decoding="async">
+<figcaption><b>Before</b></figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/list-after.png" width="640" height="480" alt="The same channel list in smooth letters" decoding="async">
+<figcaption><b>After</b></figcaption></figure></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Main screen</h2>
+<p>Look! That's the voltage! (Calibrated with a Fluke 87v, so you know it's good 👌)</p></div>
+<div class="three gapped">
+<figure>
+<img src="pictures/ftm-510d/main-screen.png" width="640" height="480" alt="The main screen while receiving" decoding="async">
+<figcaption><b>Receiving</b> The volume bar matches your frequency color now.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/dial-light.png" width="640" height="480" alt="The LED: RECEIVING setting with purple chosen" decoding="async">
+<figcaption><b>Dial light</b> Seven colors for the light above the dial. Receiving, sending and each channel list can have its own.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/nearby-signals.png" width="640" height="480" alt="Nearby signals in rainbow colors" decoding="async">
+<figcaption><b>Nearby signals</b> Now with new colors</figcaption></figure></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
+<h2>Menus that explain themselves</h2>
+<p>There's always that one feature you have to google... well not anymore.</p></div>
+<figure>
+<img src="pictures/ftm-510d/menus-before.png" width="2608" height="480" alt="Menu pages with Yaesu's names" decoding="async">
+<figcaption><b>Before</b></figcaption></figure>
+<figure class="gap">
+<img src="pictures/ftm-510d/menus-after.png" width="2608" height="480" alt="The same settings with plain names and explanations" decoding="async">
+<figcaption><b>After</b></figcaption></figure>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>The full list</h2>
+<p>The pictures come from the simulator, with fake signals, but it looks even better on the real thing.</p></div>
+<div class="all">
+<section><h4>Screen</h4>
+<ul>
+<li>All screens drawn at native resolution, except compass and GPS</li>
+<li>Single frequency mode: channel meters fill the screen</li>
+<li>Single frequency mode: the last four transmissions, with callsign and strength</li>
+<li>Frequency and volume bar turn red while transmitting</li>
+<li>Supply voltage always on top</li>
+<li>Amber highlights instead of red</li>
+<li>44 symbols for start-up and the top bar</li>
+</ul>
+</section>
+<section><h4>Colors</h4>
+<ul>
+<li>36 for the frequency</li>
+<li>Separate color per receiver</li>
+<li>Colors for the scope</li>
+<li>Volume bar in the frequency's color</li>
+<li>Dial light: seven colors</li>
+</ul>
+</section>
+<section><h4>Names and menus</h4>
+<ul>
+<li>Large channel names, up to 16 letters</li>
+<li>Plain names in the setup menu and function list</li>
+<li>Explanations in the setup menu</li>
+</ul>
+</section>
+<section><h4>Other</h4>
+<ul>
+<li>Busy channel lockout</li>
+<li>11 brightness steps, 2 darker than before</li>
+<li>Your symbol sent with C4FM calls. Can be turned off</li>
+<li>Voice leveler</li>
+<li>Faster scope, if you want it</li>
+<li>Receives 21-999.99 MHz, except US cell phone bands</li>
+<li>Transmits on 137-174 and 400-480 MHz</li>
+</ul>
+</section>
+</div></div>
+</section>
+</div>
+
+<section class="work" id="work">
+<div class="wrap">
+<div>
+<h2>Add Yaesu's files</h2>
+<p data-radio="ftx-1">Download these three from the FTX-1 page on yaesu.com. The versions must match.</p>
+<p data-radio="ftm-510d" hidden>Download the EXP update, version 1.10, from the FTM-510D page on yaesu.com.</p>
+<ul class="files" id="files">
+</ul><div id="msg" role="status" aria-live="polite"></div></div>
+<label id="drop"><input type="file" id="pick" multiple accept=".sfl,.SFL,.zip,.ZIP"><svg id="chest" viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="222" rx="132" ry="11" fill="#081226" opacity=".55"/>
+<path d="M44 66H256V130H44z" fill="#2b0c20"/><g transform="translate(112 102) rotate(12)"><path d="M-13 0Q0 -14 13 0Q0 13 -13 0z" fill="#ffd257"/><ellipse rx="1.7" ry="6" fill="#0a1730"/></g><g transform="translate(188 101) rotate(-12)"><path d="M-14.3 0Q0 -15.4 14.3 0Q0 14.3 -14.3 0z" fill="#ffd257"/><ellipse rx="1.87" ry="6.6" fill="#0a1730"/></g><g class="lift"><path d="M48 120l8 24l8 -24zM64 120l10 34l10 -34zM84 120l6 20l6 -20zM130 120l7 17l7 -17zM156 120l7 17l7 -17zM204 120l6 20l6 -20zM216 120l10 34l10 -34zM236 120l8 24l8 -24z" fill="#f4ead0" stroke="#0a1730" stroke-width="2.500" stroke-linejoin="round"/></g><path d="M46 124l7 -17l7 17zM60 124l9 -25l9 25zM78 124l7 -14l7 14zM208 124l7 -14l7 14zM222 124l9 -25l9 25zM240 124l7 -17l7 17z" fill="#f4ead0" stroke="#0a1730" stroke-width="2.500" stroke-linejoin="round"/>
+<path d="M42 206l-9 14 14-5 5 8 9-9 9 4-4-14zM258 206l9 14-14-5-5 8-9-9-9 4 4-14z" fill="#8fb0d6" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/>
+<path d="M36 120H264L258 210H42z" fill="#8a5529" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/><path d="M39 150H261M41 180H259" stroke="#5a3115" stroke-width="3"/><path d="M196 123H262L256 207H206z" fill="#5a3115" opacity=".35"/>
+<path d="M58 136h26M112 141h20M206 137h18M56 166h18M176 167h24M66 195h30M190 196h16" stroke="#5a3115" stroke-width="2" stroke-linecap="round"/>
+<path d="M66 120h22l2 90H70zM212 120h22l-4 90h-20z" fill="#6d90bd" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/>
+<g id="lid" class="lift"><path d="M32 124V94C32 52 66 34 150 34S268 52 268 94V124z" fill="#a56a36" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/><path d="M33 92H267M46 64H254" stroke="#5a3115" stroke-width="3"/><path d="M190 36C246 42 268 60 268 94V124H214C218 90 212 56 190 36z" fill="#5a3115" opacity=".3"/><path d="M66 124V94c0-24 4-42 12-51l20-5c-8 12-10 32-10 56v30zM234 124V94c0-24-4-42-12-51l-20-5c8 12 10 32 10 56v30z" fill="#6d90bd" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/><path d="M30 108H270V126H30z" fill="#6d90bd" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/></g>
+<path d="M130 106h40v32l-20 16-20-16z" fill="#8fb0d6" stroke="#0a1730" stroke-width="4" stroke-linejoin="round"/><g class="lock"><path d="M139 128Q150 114 161 128Q150 141 139 128z" fill="#0a1730"/><ellipse class="glint" cx="150" cy="128" rx="2.200" ry="6" fill="#ffd257"/></g></svg><b>Choose files</b> or drop them here<br><span>Zip files are fine. Nothing is uploaded.</span></label>
+<div class="save"><label class="check"><input type="checkbox" id="risk"><span>I understand this is unofficial and at my own risk.</span></label>
+<div id="cards"></div><div id="cheer" role="status" aria-live="polite"></div></div>
+</div>
+</section>
+
+<section class="fit wrap">
+<h2>Install it on your radio</h2>
+<div data-radio="ftx-1">
+<ol class="steps">
+<li><b>Test the recovery screen first.</b> With the radio off, hold QMB, V/M and MT, turn it on, and keep holding for 3 seconds. You should see FIRMWARE UPDATE. If not, stop here. Turn the radio off without updating.</li>
+<li>Save your channels and settings to the SD card. Copy them to a computer.</li>
+<li>Take the battery out and use external power, so it can't run flat midway.</li>
+<li>Format the microSD card in the radio. This erases it.</li>
+<li>Unzip your download. Copy the <b>FTX-1</b> folder to the card, and put the card in the radio.</li>
+<li>Hold FUNC. Choose EXTENSION SETTING, SD CARD, FIRMWARE UPDATE.</li>
+<li>Select <b>DISPLAY, MAIN and DSP</b>. All three must say Ready. You may have to select them yourself, because the version numbers match Yaesu's.</li>
+<li>Tap UPDATE, then OK. <b>Don't touch the power or the card</b> until the radio restarts.</li>
+<li>Turn it off. Hold BACK and FINE/FAST while you turn it on, to reset it. Load your saved settings.</li>
+</ol>
+<details><summary>Going back to Yaesu's firmware</summary>
+<p>Set the signal display to a Yaesu color: any except NEON, DARK, TOXIC, PLASMA, CRIMSON and OCEAN. Install Yaesu's three files with the same steps. Load the settings you saved before installing this, not newer ones.</p>
+<p><b>Screen black or frozen?</b> With the radio off, hold QMB, V/M and MT and turn it on. Turn FUNC clockwise to YAESU BOOT LOADER. Install Yaesu's DISPLAY and MAIN there, then IFDSP from the normal menu. Reset the radio.</p></details>
+</div>
+<div data-radio="ftm-510d" hidden>
+<ol class="steps">
+<li>Save your channels and settings: hold FUNC, then choose 107 BACKUP, WRITE TO SD, ALL. Copy them to a computer.</li>
+<li>Format the microSD card with 109 FORMAT. This erases it.</li>
+<li>Unzip your download. Copy both files straight into the <b>FTM510D</b> folder on the card.</li>
+<li>Turn the radio off and put the card in. Hold DISP and POWER to turn it on, then press DIAL.</li>
+<li><b>Check that it says MAIN=EXP.</b> If not, stop here. Turn DIAL to select both SUB and MAIN, so each has a filled dot. The radio may not do it for you, because the version number matches Yaesu's.</li>
+<li>Choose UPDATE and confirm. <b>Don't touch the power or the card</b> until it says Completed.</li>
+<li>Choose 142 FACTORY RESET, enter your call sign, and load your saved settings.</li>
+</ol>
+<details><summary>Going back to Yaesu's firmware</summary>
+<p>Install Yaesu's two files from yaesu.com with the same steps. The menu numbers are different, so go by the names: CARD BACKUP, ERASE CARD and FACTORY RESET.</p></details>
+</div>
+<details><summary>File check</summary>
+<p>This page checks every file before saving it. To check them yourself, compare these SHA-256 codes:</p><div id="hashes"></div></details>
+<details id="changes" open><summary>Change log</summary>
+<p>Firmware updates will be listed here.</p></details>
+<details id="credits"><summary>Credits</summary>
+<p>Given a pretty interface by KN0ME. The real heroes are...</p>
+<ul>
+<li><a href="https://sq9pd.pl/ftx-1" rel="noreferrer">SQ9PD</a>: Mod V5, included in the FTX-1 firmware. It is SQ9PD's work.</li>
+<li>BD8DIN: the original FTX-1 emulator, <a href="https://github.com/ve2tmq/ftx1_firmware" rel="noreferrer">published by ve2tmq</a>. KN0ME's version adds the radio's second processor.</li>
+<li><a href="https://github.com/Nikolay-Kha/ft710-internals" rel="noreferrer">Nikolay Khabarov</a> and <a href="https://github.com/fventuri/ft891-internals" rel="noreferrer">fventuri</a>: how Yaesu's update files work.</li>
+<li>The GNU and Unicorn projects: the processor simulators inside the emulators.</li>
+<li>The sdrtrunk and dsd-fme projects: reference for reading DMR trunked systems.</li>
+<li>The Roboto Project Authors: the Roboto typeface.</li>
+</ul>
+<p>Yaesu, FTX-1 and FTM-510D are names of Yaesu Musen Co., Ltd., which has nothing to do with this page.</p></details>
+</section>
+</main>
+<script src="patches/ftx-1.js"></script>
+<script src="patches/ftm-510d.js"></script>
+<script src="script.js"></script>
+</body></html>
