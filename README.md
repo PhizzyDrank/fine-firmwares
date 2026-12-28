@@ -1,6 +1,6 @@
 # KN0ME's Fine Firmwares
 
-Unofficial firmware for the Yaesu FTX-1 and FTM-510DR ASP.
+Unofficial firmware for the Yaesu FTX-1 and FTM-510DRASP.
 
 https://phizzydrank.github.io/fine-firmwares/
 
