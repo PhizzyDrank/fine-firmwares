@@ -523,32 +523,31 @@
 <h2>Install it on your radio</h2>
 <div data-radio="ftx-1">
 <ol class="steps">
-<li><b>Test the recovery screen first.</b> With the radio off, hold QMB, V/M and MT, turn it on, and keep holding for 3 seconds. You should see FIRMWARE UPDATE. If not, stop here. Turn the radio off without updating.</li>
+<li><b>Check your version.</b> Hold FUNC, then tap EXTENSION SETTING, SOFT VERSION. If MAIN is V01-00, install Yaesu's update first, following their manual.</li>
 <li>Save your channels and settings to the SD card. Copy them to a computer.</li>
-<li>Take the battery out and use external power, so it can't run flat midway.</li>
 <li>Format the microSD card in the radio. This erases it.</li>
-<li>Unzip your download. Copy the <b>FTX-1</b> folder to the card, and put the card in the radio.</li>
-<li>Hold FUNC. Choose EXTENSION SETTING, SD CARD, FIRMWARE UPDATE.</li>
-<li>Select <b>DISPLAY, MAIN and DSP</b>. All three must say Ready. You may have to select them yourself, because the version numbers match Yaesu's.</li>
-<li>Tap UPDATE, then OK. <b>Don't touch the power or the card</b> until the radio restarts.</li>
-<li>Turn it off. Hold BACK and FINE/FAST while you turn it on, to reset it. Load your saved settings.</li>
+<li>Unzip your download. Copy the three files straight into the <b>FTX-1</b> folder on the card.</li>
+<li>Turn the radio off. Field: take the battery out and use external power. Optima: leave the SPA-1 connected and use external power.</li>
+<li>Put the card in and turn the radio on. Hold FUNC, then tap EXTENSION SETTING, SD CARD, and DONE beside FIRMWARE UPDATE.</li>
+<li>Check <b>DISPLAY, MAIN and DSP</b>, and nothing else. All three must say Ready. You may have to check them yourself, because the version numbers match Yaesu's.</li>
+<li>Tap UPDATE, then OK. <b>Don't touch the power or the card.</b> The radio restarts when it's done.</li>
+<li>Turn it off. Hold BACK and FINE/FAST while you turn it on, to reset it.</li>
+<li>Copy your saved settings back to the card and load them.</li>
 </ol>
-<details><summary>Going back to Yaesu's firmware</summary>
-<p>Set the signal display to a Yaesu color: any except NEON, DARK, TOXIC, PLASMA, CRIMSON and OCEAN. Install Yaesu's three files with the same steps. Load the settings you saved before installing this, not newer ones.</p>
-<p><b>Screen black or frozen?</b> With the radio off, hold QMB, V/M and MT and turn it on. Turn FUNC clockwise to YAESU BOOT LOADER. Install Yaesu's DISPLAY and MAIN there, then IFDSP from the normal menu. Reset the radio.</p></details>
 </div>
 <div data-radio="ftm-510d" hidden>
 <ol class="steps">
-<li>Save your channels and settings: hold FUNC, then choose 107 BACKUP, WRITE TO SD, ALL. Copy them to a computer.</li>
-<li>Format the microSD card with 109 FORMAT. This erases it.</li>
+<li>Save your channels and settings: hold FUNC, then choose BACKUP, WRITE TO SD, ALL, OK. Copy them to a computer.</li>
+<li>Format the microSD card: hold FUNC, then choose FORMAT, OK. This erases it.</li>
 <li>Unzip your download. Copy both files straight into the <b>FTM510D</b> folder on the card.</li>
 <li>Turn the radio off and put the card in. Hold DISP and POWER to turn it on, then press DIAL.</li>
-<li><b>Check that it says MAIN=EXP.</b> If not, stop here. Turn DIAL to select both SUB and MAIN, so each has a filled dot. The radio may not do it for you, because the version number matches Yaesu's.</li>
-<li>Choose UPDATE and confirm. <b>Don't touch the power or the card</b> until it says Completed.</li>
-<li>Choose 142 FACTORY RESET, enter your call sign, and load your saved settings.</li>
+<li><b>Check that it says MAIN=EXP.</b> If not, choose CANCEL. SUB and MAIN both need a filled dot. If one is empty, select it with DIAL.</li>
+<li>Choose UPDATE and press DIAL, then press it again to confirm. <b>Don't touch the power or the card</b> until it says Completed.</li>
+<li>Press DIAL. The radio turns itself off.</li>
+<li>Turn it on. Hold FUNC, choose FACTORY RESET, then OK. Enter your call sign.</li>
+<li>Copy your saved settings back to the card and load them.</li>
 </ol>
-<details><summary>Going back to Yaesu's firmware</summary>
-<p>Install Yaesu's two files from yaesu.com with the same steps. The menu numbers are different, so go by the names: CARD BACKUP, ERASE CARD and FACTORY RESET.</p></details>
+<p>Already have this firmware? BACKUP is called CARD BACKUP, and FORMAT is called ERASE CARD.</p>
 </div>
 <details><summary>File check</summary>
 <p>This page checks every file before saving it. To check them yourself, compare these SHA-256 codes:</p><div id="hashes"></div></details>
