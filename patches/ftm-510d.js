@@ -1,6 +1,6 @@
 const FTM510D = {
  "id": "ftm-510d",
- "name": "FTM-510D",
+ "name": "FTM-510DR ASP",
  "folder": "FTM510D",
  "inputs": [
   {
@@ -190,7 +190,7 @@ const FTM510D = {
     "MAIN",
     "SUB"
    ],
-   "zip": "FTM-510D-patched.zip",
+   "zip": "FTM-510DR-ASP-patched.zip",
    "text": "The two files go on the radio together."
   },
   {
@@ -199,7 +199,7 @@ const FTM510D = {
     "MAIN-BACK",
     "SUB-BACK"
    ],
-   "zip": "FTM-510D-way-back.zip",
+   "zip": "FTM-510DR-ASP-way-back.zip",
    "text": "A spare, for going back to how the radio was."
   }
  ]
