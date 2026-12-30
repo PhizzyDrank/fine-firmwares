@@ -172,5 +172,20 @@ addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('
 $('risk').onchange = draw;
 for (const n of document.querySelectorAll('input[name=radio]')) n.onchange = () => { history.replaceState(null, '', '#' + n.value); choose(n.value); };
 for (const n of document.querySelectorAll('.go')) n.onclick = () => $('work').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+for (const show of document.querySelectorAll('.show')) {
+  const rail = show.firstElementChild, slides = [...rail.children], bar = el('div', 'move', ''), where = el('span', '', ''), back = el('button', '', '\u2039'), next = el('button', '', '\u203a');
+  let at = 0, aim = -1, timer = 0;
+  rail.setAttribute('role', 'group'); rail.setAttribute('aria-label', show.getAttribute('aria-label')); show.removeAttribute('aria-label');
+  back.type = next.type = 'button'; back.setAttribute('aria-label', 'Previous picture'); next.setAttribute('aria-label', 'Next picture');
+  const most = () => rail.scrollWidth - rail.clientWidth, left = n => Math.min(slides[n].offsetLeft - slides[0].offsetLeft, most());
+  const seen = () => Math.max(1, Math.floor((rail.clientWidth + 30) / (slides[0].offsetWidth || 1e9))), stops = () => slides.length - seen() + 1;      /* how many fit side by side */
+  const write = () => { const n = seen(); where.textContent = (at + 1) + (n > 1 ? '-' + (at + n) : '') + ' of ' + slides.length; };
+  const go = n => { at = aim = (n + stops()) % stops(); write(); rail.scrollTo({ left: left(at), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  back.onclick = () => go(at - 1); next.onclick = () => go(at + 1);
+  rail.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
+  const settle = () => { at = slides.slice(0, stops()).reduce((b, _, n) => Math.abs(left(n) - rail.scrollLeft) < Math.abs(left(b) - rail.scrollLeft) - 1 ? n : b, 0); write(); };
+  rail.onscroll = () => { clearTimeout(timer); timer = setTimeout(() => { aim = -1; settle(); }, 160); if (aim < 0) settle(); };
+  bar.append(back, where, next); show.append(bar); new ResizeObserver(() => { at = Math.min(at, stops() - 1); write(); }).observe(rail);
+}
 addEventListener('hashchange', () => choose(location.hash.slice(1)));
 choose(location.hash.slice(1));

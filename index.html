@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A personal project: unofficial firmware for the Yaesu FTX-1 and FTM-510DRASP. Nothing is uploaded.">
 <title>KN0ME: unofficial firmware for the Yaesu FTX-1 and FTM-510DRASP</title>
-<link rel="stylesheet" href="style.css?v=1ba590c1"></head><body>
+<link rel="stylesheet" href="style.css?v=38efaacc"></head><body>
 <header class="top wrap"><div class="me"><b>
 <img src="pictures/gnome.png" width="104" height="120" alt="">KN0ME's Fine Firmwares</b>
 <p><a href="https://www.qrz.com/db/KN0ME" target="_blank" rel="noreferrer">KN0ME on QRZ</a> <a href="mailto:q.bongiovanni@gmail.com">Contact me</a></p></div>
@@ -17,7 +17,8 @@
 <div class="wrap"><div class="say"><h1>The FTX-1, as it should have been.</h1>
 <ul>
 <li>Three more meter styles</li>
-<li>18 color themes</li>
+<li>10 looks for the whole screen</li>
+<li>Sound visualizer</li>
 <li>Band names and a band map</li>
 <li>One settings list with full names</li>
 <li>Large channel names</li>
@@ -35,6 +36,8 @@
 <div class="wrap"><div class="say"><h1>The FTM-510DRASP, the way it should be.</h1>
 <p>The FTX-1 mod, but smaller.</p>
 <ul>
+<li>10 looks for the whole screen</li>
+<li>Sound visualizer</li>
 <li>36 frequency colors</li>
 <li>A color for each receiver</li>
 <li>Large channel names</li>
@@ -73,9 +76,74 @@
 <div data-radio="ftx-1" class="tour">
 <section class="ch">
 <div class="wrap"><div class="tell">
+<h2>Ten looks</h2>
+<p>Six dark, four light. One tap changes the whole screen, menus and all.</p></div>
+<div class="show" aria-label="The ten looks"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftx-1/look-midnight.png" width="800" height="480" alt="The main screen in the MIDNIGHT look" decoding="async">
+<figcaption><b>MIDNIGHT</b> Blue-black and white. The radio starts with this one.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-phosphor.png" width="800" height="480" alt="The main screen in the PHOSPHOR look" decoding="async">
+<figcaption><b>PHOSPHOR</b> Green on black.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-abyss.png" width="800" height="480" alt="The main screen in the ABYSS look" decoding="async">
+<figcaption><b>ABYSS</b> Teal on dark blue.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-hornet.png" width="800" height="480" alt="The main screen in the HORNET look" decoding="async">
+<figcaption><b>HORNET</b> Yellow on gray.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-darkroom.png" width="800" height="480" alt="The main screen in the DARKROOM look" decoding="async">
+<figcaption><b>DARKROOM</b> Red on black.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-nixie.png" width="800" height="480" alt="The main screen in the NIXIE look" decoding="async">
+<figcaption><b>NIXIE</b> Amber on black.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-ceramic.png" width="800" height="480" alt="The main screen in the CERAMIC look" decoding="async">
+<figcaption><b>CERAMIC</b> Black on white and blue-gray.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-tundra.png" width="800" height="480" alt="The main screen in the TUNDRA look" decoding="async">
+<figcaption><b>TUNDRA</b> Blue on ice blue.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-teletype.png" width="800" height="480" alt="The main screen in the TELETYPE look" decoding="async">
+<figcaption><b>TELETYPE</b> Black on paper.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/look-bliss.png" width="800" height="480" alt="The main screen in the BLISS look" decoding="async">
+<figcaption><b>BLISS</b> You know the one.</figcaption></figure></div></div><div class="two gap">
+<figure>
+<img src="pictures/ftx-1/look-page.png" width="800" height="480" alt="The LOOK page with all ten looks" decoding="async">
+<figcaption><b>Pick one</b> Hold FUNC, then CUSTOM, LOOK.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/customize.png" width="800" height="480" alt="The CUSTOMIZE page with backgrounds, accent colors and single settings" decoding="async">
+<figcaption><b>Make it yours</b> 12 backgrounds, 10 colors that change everything at once, or set each part yourself. 30 colors for the frequency alone, and 14 for the light around the dial. Each look remembers your changes.</figcaption></figure></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Sound visualizer</h2>
+<p>See what you hear. Turn on: FUNC, CUSTOM, VISUALIZER. In FM, hold the picture for the next one.</p></div>
+<div class="show half" aria-label="Five pictures of the received sound"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftx-1/visualizer-bars.png" width="480" height="288" alt="Received sound: bars" decoding="async">
+<figcaption><b>Bars</b> Low sounds on the left, high on the right.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/visualizer-line.png" width="480" height="288" alt="Received sound: line" decoding="async">
+<figcaption><b>Line</b> The same, as a curve.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/visualizer-mirror.png" width="480" height="288" alt="Received sound: mirror" decoding="async">
+<figcaption><b>Mirror</b> The same, both ways.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/visualizer-wave.png" width="480" height="288" alt="Received sound: wave" decoding="async">
+<figcaption><b>Wave</b> The sound itself.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/visualizer-filter.png" width="480" height="288" alt="Received sound: filter" decoding="async">
+<figcaption><b>Filter</b> The sound inside your filter.</figcaption></figure></div></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
 <h2>Meters</h2>
 <p>Poke and hold the meter to switch, or change it in setup.</p></div>
-<div class="three gapped">
+<div class="show" aria-label="The meter styles"><div class="rail" tabindex="0">
 <figure>
 <img src="pictures/ftx-1/meter-numbers.png" width="800" height="480" alt="Signal strength as numbers" decoding="async">
 <figcaption><b>Numbers</b> </figcaption></figure>
@@ -84,61 +152,79 @@
 <figcaption><b>Curve</b> </figcaption></figure>
 <figure>
 <img src="pictures/ftx-1/meter-bar.png" width="800" height="480" alt="A bar signal meter" decoding="async">
-<figcaption><b>Bar</b> </figcaption></figure></div>
-<p class="cap sub"><b>Transmitting</b> Shows power, SWR and audio together!</p><div class="three gapped">
-<img src="pictures/ftx-1/transmitting-numbers.png" width="400" height="187" alt="Transmitting, number meter" decoding="async">
-<img src="pictures/ftx-1/transmitting-curve.png" width="400" height="187" alt="Transmitting, curved meter" decoding="async">
-<img src="pictures/ftx-1/transmitting-bar.png" width="400" height="187" alt="Transmitting, with problems in red" decoding="async"></div>
+<figcaption><b>Bar</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/transmitting-numbers.png" width="800" height="480" alt="Transmitting, number meter" decoding="async">
+<figcaption><b>Transmitting: numbers</b> Shows power, SWR and audio together!</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/transmitting-curve.png" width="800" height="480" alt="Transmitting, curved meter" decoding="async">
+<figcaption><b>Transmitting: curve</b> Same thing.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/transmitting-bar.png" width="800" height="480" alt="Transmitting, with SWR and audio in red" decoding="async">
+<figcaption><b>Transmitting: bar</b> Problems turn red.</figcaption></figure></div></div>
 </div>
 </section>
 <section class="ch lo">
 <div class="wrap"><div class="tell">
-<h2>Colors</h2>
-<p>18 themes, or set each element yourself.</p></div>
-<div class="three">
-<img src="pictures/ftx-1/theme-red.png" width="800" height="480" alt="The main screen in red" decoding="async">
-<img src="pictures/ftx-1/theme-neon.png" width="800" height="480" alt="The main screen in blue, purple and yellow" decoding="async">
-<img src="pictures/ftx-1/theme-forest.png" width="800" height="480" alt="The main screen in green" decoding="async"></div><div class="two">
-<figure>
-<img src="pictures/ftx-1/frequency-colors.png" width="800" height="480" alt="Thirty colors for the frequency" decoding="async">
-<figcaption><b>Frequency</b> 30 colors, 20 of them fades.</figcaption></figure>
-<figure>
-<img src="pictures/ftx-1/signal-colors.png" width="800" height="480" alt="Eighteen color sets for the signal display" decoding="async">
-<figcaption><b>Signal display</b> 18 color sets.</figcaption></figure></div><div class="two gap">
-<figure>
-<img src="pictures/ftx-1/text-colors.png" width="800" height="480" alt="Fifteen text colors" decoding="async">
-<figcaption><b>UI Text</b> 15 colors.</figcaption></figure>
-<figure class="stack">
-<img src="pictures/ftx-1/sound-aurora.png" width="800" height="102" alt="The sound display in blue" decoding="async">
-<img src="pictures/ftx-1/sound-neon.png" width="800" height="102" alt="The sound display in yellow" decoding="async">
-<img src="pictures/ftx-1/sound-toxic.png" width="800" height="102" alt="The sound display in red" decoding="async">
-<figcaption><b>Sound display</b> 18 color sets... And the light around the dial has 14 colors now!</figcaption></figure></div>
-</div>
-</section>
-<section class="ch">
-<div class="wrap"><div class="tell">
 <h2>Band names and map</h2>
 <p>The signal display labels the band and what's near your frequency!</p></div>
-<div class="big2 even">
+<div class="two">
 <figure>
 <img src="pictures/ftx-1/band-map.png" width="800" height="480" alt="The 6 meter band with a band map and labels for FT8, Morse code, voice, digital and others" decoding="async">
-<figcaption><b>Band map</b> Marks popular spots, like FT8 and slow-scan TV. Warns in red if you transmit outside US Extra limits.</figcaption></figure><div>
-<figure class="strip">
-<img src="pictures/ftx-1/background-yaesu.png" width="800" height="160" alt="The YAESU background" decoding="async">
-<figcaption>YAESU</figcaption></figure>
-<figure class="strip">
-<img src="pictures/ftx-1/background-quiet.png" width="800" height="160" alt="The QUIET background" decoding="async">
-<figcaption>QUIET</figcaption></figure>
-<figure class="strip">
-<img src="pictures/ftx-1/background-horizon.png" width="800" height="160" alt="The HORIZON background" decoding="async">
-<figcaption>HORIZON</figcaption></figure>
-<figure class="strip">
-<img src="pictures/ftx-1/background-open.png" width="800" height="160" alt="The OPEN background" decoding="async">
-<figcaption>OPEN</figcaption></figure>
+<figcaption><b>Band map</b> Marks popular spots, like FT8 and slow-scan TV. Warns in red if you transmit outside US Extra limits.</figcaption></figure><div><div class="show one" aria-label="Nine backgrounds for the waterfall"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftx-1/background-yaesu.png" width="800" height="480" alt="The YAESU background" decoding="async">
+<figcaption><b>YAESU</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-quiet.png" width="800" height="480" alt="The QUIET background" decoding="async">
+<figcaption><b>QUIET</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-horizon.png" width="800" height="480" alt="The HORIZON background" decoding="async">
+<figcaption><b>HORIZON</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-open.png" width="800" height="480" alt="The OPEN background" decoding="async">
+<figcaption><b>OPEN</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-ruler.png" width="800" height="480" alt="The RULER background" decoding="async">
+<figcaption><b>RULER</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-ladder.png" width="800" height="480" alt="The LADDER background" decoding="async">
+<figcaption><b>LADDER</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-blueprint.png" width="800" height="480" alt="The BLUEPRNT background" decoding="async">
+<figcaption><b>BLUEPRNT</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-amber.png" width="800" height="480" alt="The AMBER background" decoding="async">
+<figcaption><b>AMBER</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/background-water.png" width="800" height="480" alt="The WATER background" decoding="async">
+<figcaption><b>WATER</b> </figcaption></figure></div></div>
 <p class="cap"><b>Nine backgrounds for your waterfall</b> Tired of the boring grid?</p></div></div>
-<p class="cap sub"><b>Outside the ham bands</b> Labels for shortwave, aircraft, ships, weather, military and emergency beacons. You can even TX on CB, if you're into that sort of thing.</p><div class="two">
-<img src="pictures/ftx-1/outside-ham-bands-1.png" width="800" height="492" alt="Labels for shortwave, aircraft, ships and weather radio" decoding="async">
-<img src="pictures/ftx-1/outside-ham-bands-2.png" width="800" height="492" alt="Labels for aircraft, land mobile, military aircraft and emergency beacons" decoding="async"></div>
+<p class="cap sub"><b>Outside the ham bands</b> Labels for shortwave, aircraft, ships, weather, military and emergency beacons. You can even TX on CB, if you're into that sort of thing.</p><div class="show half" aria-label="Labels outside the ham bands"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftx-1/outside-sw.png" width="800" height="480" alt="9.600 MHz, named as shortwave" decoding="async">
+<figcaption><b>Shortwave</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-hfair.png" width="800" height="480" alt="8.900 MHz, named HF AIR" decoding="async">
+<figcaption><b>Aircraft, long distance</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-air.png" width="800" height="480" alt="122.800 MHz, named AIRBAND" decoding="async">
+<figcaption><b>Aircraft</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-marine.png" width="800" height="480" alt="156.800 MHz, named MARINE 16" decoding="async">
+<figcaption><b>Ships</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-land.png" width="800" height="480" alt="155.475 MHz, named LAND MOBILE" decoding="async">
+<figcaption><b>Land mobile</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-wx.png" width="800" height="480" alt="162.550 MHz, named NOAA WX" decoding="async">
+<figcaption><b>Weather</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-mil.png" width="800" height="480" alt="243.000 MHz, named AIR EMERG" decoding="async">
+<figcaption><b>Military aircraft</b> </figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/outside-epirb.png" width="800" height="480" alt="406.040 MHz, named EPIRB" decoding="async">
+<figcaption><b>Emergency beacons</b> </figcaption></figure></div></div>
 </div>
 </section>
 <section class="ch lo">
@@ -164,7 +250,7 @@
 <p>44 symbols that transmit with your callsign on C4FM (to and from this firmware). They also show up on boot and on your screen.</p></div>
 <img class="glyphs" src="pictures/ftx-1/symbols.png" width="2288" height="480" alt="All 44 symbols, among them a UFO, a gnome, a kraken, an owl, a taco, a twenty-sided die and a frog in a wizard hat" decoding="async"><div class="big2 even">
 <figure>
-<img src="pictures/ftx-1/call-sign.png" width="800" height="480" alt="A twenty-sided die and the call sign KN0ME above the signal display" decoding="async">
+<img src="pictures/ftx-1/call-sign.png" width="800" height="480" alt="A UFO and the call sign KN0ME above the signal display" decoding="async">
 <figcaption><b>Call sign and symbol</b> On the main screen and at start-up. The symbol also goes out with your digital voice (C4FM) calls.</figcaption></figure><div class="low">
 <figure>
 <img src="pictures/ftx-1/channel-name.png" width="800" height="116" alt="A channel name in large letters" decoding="async">
@@ -175,22 +261,28 @@
 <div class="wrap"><div class="tell">
 <h2>Menus</h2>
 <p>The function knob opens a full-screen list with five tabs and full names. Tap a setting to change it.</p></div>
-<div class="big2">
+<div class="show" aria-label="The menus"><div class="rail" tabindex="0">
 <figure>
 <img src="pictures/ftx-1/knob-lock.png" width="800" height="480" alt="The new settings list" decoding="async">
-<figcaption><b>Knob lock</b> Turns off the FUNC knob, so bumping it changes nothing.</figcaption></figure><div>
+<figcaption><b>Knob lock</b> Turns off the FUNC knob, so bumping it changes nothing.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/display-settings.png" width="800" height="480" alt="One page with all display settings" decoding="async">
+<figcaption><b>Display settings</b> Looks, brightness and signals on one page.</figcaption></figure>
 <figure>
 <img src="pictures/ftx-1/microphone-test.png" width="800" height="480" alt="The microphone test" decoding="async">
 <figcaption><b>Microphone test</b> Lets you check your audio without transmitting.</figcaption></figure>
 <figure>
-<img src="pictures/ftx-1/setup.png" width="800" height="480" alt="The new setup menu" decoding="async">
-<figcaption><b>Setup</b> Larger buttons and fewer abbreviations.</figcaption></figure></div></div><div class="two gap">
+<img src="pictures/ftx-1/cw-tab.png" width="800" height="480" alt="The Morse code tab" decoding="async">
+<figcaption><b>Morse code</b> Everything for CW in one place.</figcaption></figure>
 <figure>
-<img src="pictures/ftx-1/display-settings.png" width="800" height="480" alt="One page with all display settings" decoding="async">
-<figcaption><b>Display settings</b> Colors, brightness and signals on one page.</figcaption></figure>
+<img src="pictures/ftx-1/fm-tab.png" width="800" height="480" alt="The FM and C4FM tab" decoding="async">
+<figcaption><b>FM and C4FM</b> Repeaters, tones, digital and APRS.</figcaption></figure>
+<figure>
+<img src="pictures/ftx-1/setup.png" width="800" height="480" alt="The new setup menu" decoding="async">
+<figcaption><b>Setup</b> Larger buttons and fewer abbreviations.</figcaption></figure>
 <figure>
 <img src="pictures/ftx-1/modes.png" width="800" height="480" alt="The mode window" decoding="async">
-<figcaption><b>Modes</b> Sorted by type... with a secret and very untested DMR receive mode</figcaption></figure></div>
+<figcaption><b>Modes</b> Sorted by type... with a secret and very untested DMR receive mode</figcaption></figure></div></div>
 </div>
 </section>
 <section class="ch">
@@ -255,6 +347,7 @@
 <li>Redrawn labels and buttons</li>
 <li>Large channel names</li>
 <li>Status icons</li>
+<li>Sound visualizer: bars, line, mirror, wave or filter</li>
 <li>AGC level on its button</li>
 <li>Filter width beside the mode</li>
 <li>Call sign and symbol at start-up and on the screen saver</li>
@@ -277,7 +370,10 @@
 </section>
 <section><h4>Colors</h4>
 <ul>
-<li>18 themes</li>
+<li>10 looks: six dark, four light</li>
+<li>Each look remembers your changes</li>
+<li>12 backgrounds</li>
+<li>10 colors that change everything at once</li>
 <li>30 for the frequency</li>
 <li>15 for text</li>
 <li>18 for signals</li>
@@ -352,6 +448,62 @@
 <div data-radio="ftm-510d" class="tour px" hidden>
 <section class="ch">
 <div class="wrap"><div class="tell">
+<h2>Ten looks</h2>
+<p>Five dark, five light, menus too. The screen changes as you turn the knob. Menu 3, STYLE.</p></div>
+<div class="show half" aria-label="The ten looks"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftm-510d/look-dark.png" width="640" height="480" alt="The main screen in the DARK look" decoding="async">
+<figcaption><b>DARK</b> Black, with yellow. The radio starts with this one.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-blackice.png" width="640" height="480" alt="The main screen in the BLACKICE look" decoding="async">
+<figcaption><b>BLACKICE</b> Black, with cold blue.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-lake.png" width="640" height="480" alt="The main screen in the LAKE look" decoding="async">
+<figcaption><b>LAKE</b> Deep blue-gray.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-ghost.png" width="640" height="480" alt="The main screen in the GHOST look" decoding="async">
+<figcaption><b>GHOST</b> Black and plain gray.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-slate.png" width="640" height="480" alt="The main screen in the SLATE look" decoding="async">
+<figcaption><b>SLATE</b> Soft black, with gray.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-glacier.png" width="640" height="480" alt="The main screen in the GLACIER look" decoding="async">
+<figcaption><b>GLACIER</b> Ice blue and white.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-strata.png" width="640" height="480" alt="The main screen in the STRATA look" decoding="async">
+<figcaption><b>STRATA</b> Pale blue, darker on top.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-tint.png" width="640" height="480" alt="The main screen in the TINT look" decoding="async">
+<figcaption><b>TINT</b> Almost white.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-ceramic.png" width="640" height="480" alt="The main screen in the CERAMIC look" decoding="async">
+<figcaption><b>CERAMIC</b> Cool white, with bright keys.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/look-drift.png" width="640" height="480" alt="The main screen in the DRIFT look" decoding="async">
+<figcaption><b>DRIFT</b> Plain light gray.</figcaption></figure></div></div>
+</div>
+</section>
+<section class="ch lo">
+<div class="wrap"><div class="tell">
+<h2>Sound visualizer</h2>
+<p>See what you hear, below the frequency. Pick one in menu 9, VISUALIZER, then press SCOPE.</p></div>
+<div class="show half" aria-label="Four pictures of the received sound"><div class="rail" tabindex="0">
+<figure>
+<img src="pictures/ftm-510d/visualizer-bars.png" width="640" height="480" alt="Received sound: bars" decoding="async">
+<figcaption><b>Bars</b> Low sounds on the left, high on the right.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/visualizer-line.png" width="640" height="480" alt="Received sound: line" decoding="async">
+<figcaption><b>Line</b> The same, as one curve.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/visualizer-mirror.png" width="640" height="480" alt="Received sound: mirror" decoding="async">
+<figcaption><b>Mirror</b> The same, both ways.</figcaption></figure>
+<figure>
+<img src="pictures/ftm-510d/visualizer-wave.png" width="640" height="480" alt="Received sound: wave" decoding="async">
+<figcaption><b>Wave</b> The sound itself.</figcaption></figure></div></div>
+</div>
+</section>
+<section class="ch">
+<div class="wrap"><div class="tell">
 <h2>36 color options</h2>
 <p>20 fades and 16 solids. Pick yours!</p></div>
 <div class="three gapped">
@@ -379,10 +531,10 @@
 <div class="two">
 <figure>
 <img src="pictures/ftm-510d/channel-name.png" width="640" height="480" alt="A channel named TACO EMERGENCY in large letters" decoding="async">
-<figcaption><b>Large channel names</b> Up to 16 letters, with the frequency tucked below. Turn on: menu 35, BIG CHANNEL NAME.</figcaption></figure>
+<figcaption><b>Large channel names</b> Up to 16 letters, with the frequency tucked below. Turn on: menu 37, BIG CHANNEL NAME.</figcaption></figure>
 <figure>
 <img src="pictures/ftm-510d/busy-lockout.png" width="640" height="480" alt="Busy Error on a channel in use" decoding="async">
-<figcaption><b>Busy channel lockout</b> Keeps you from talking over someone. Really need to? Press again within 1.5 seconds. Turn on: menu 62, BUSY CH LOCKOUT.</figcaption></figure></div>
+<figcaption><b>Busy channel lockout</b> Keeps you from talking over someone. Really need to? Press again within 1.5 seconds. Turn on: menu 64, BUSY CH LOCKOUT.</figcaption></figure></div>
 </div>
 </section>
 <section class="ch">
@@ -408,7 +560,7 @@
 <img class="glyphs" style="image-rendering:auto" src="pictures/ftx-1/symbols.png" width="2288" height="480" alt="All 44 symbols, among them a UFO, a gnome, a kraken, an owl, a taco, a twenty-sided die and a frog in a wizard hat" decoding="async"><div class="lines">
 <figure>
 <img src="pictures/ftm-510d/symbol-menu.png" width="640" height="480" alt="The MY GLYPH setting with NESSIE chosen" decoding="async">
-<figcaption><b>Choose your own adventure</b> Menu 20, MY GLYPH. It's a UFO until you say otherwise. You can also turn it off.</figcaption></figure></div>
+<figcaption><b>Choose your own adventure</b> Menu 22, MY GLYPH. It's a UFO until you say otherwise. You can also turn it off.</figcaption></figure></div>
 </div>
 </section>
 <section class="ch">
@@ -463,6 +615,7 @@
 <li>Single frequency mode: channel meters fill the screen</li>
 <li>Single frequency mode: the last four transmissions, with callsign and strength</li>
 <li>Frequency and volume bar turn red while transmitting</li>
+<li>Sound visualizer: bars, line, mirror or wave</li>
 <li>Supply voltage always on top</li>
 <li>Amber highlights instead of red</li>
 <li>44 symbols for start-up and the top bar</li>
@@ -470,6 +623,7 @@
 </section>
 <section><h4>Colors</h4>
 <ul>
+<li>10 looks: five dark, five light</li>
 <li>36 for the frequency</li>
 <li>Separate color per receiver</li>
 <li>Colors for the scope</li>
@@ -552,8 +706,20 @@
 </div>
 <details><summary>File check</summary>
 <p>This page checks every file before saving it. To check them yourself, compare these SHA-256 codes:</p><div id="hashes"></div></details>
-<details id="changes" open><summary>Change log</summary>
-<p>Firmware updates will be listed here.</p></details>
+<details id="changes" open><summary>Change log</summary><h3>December 29, 2026</h3>
+<p><b>FTX-1</b></p>
+<ul>
+<li>Ten looks replace the 18 themes. Colors you set before are replaced, and the radio starts in MIDNIGHT.</li>
+<li>Sound visualizer.</li>
+<li>All color settings moved to one page.</li>
+<li>The current meter setting moved to DISPLAY SETTING in setup.</li>
+</ul>
+<p><b>FTM-510DRASP</b></p>
+<ul>
+<li>Ten looks.</li>
+<li>Sound visualizer.</li>
+<li>Menu numbers from 3 up went up by one or two.</li>
+</ul></details>
 <details id="credits"><summary>Credits</summary>
 <p>Given a pretty interface by KN0ME. The real heroes are...</p>
 <ul>
@@ -567,7 +733,7 @@
 <p>Yaesu, FTX-1 and FTM-510DRASP are names of Yaesu Musen Co., Ltd., which has nothing to do with this page.</p></details>
 </section>
 </main>
-<script src="patches/ftx-1.js?v=f0690d12"></script>
-<script src="patches/ftm-510d.js?v=42df23b9"></script>
-<script src="script.js?v=c1dbe256"></script>
+<script src="patches/ftx-1.js?v=121743e8"></script>
+<script src="patches/ftm-510d.js?v=58d41bb5"></script>
+<script src="script.js?v=8c9226e7"></script>
 </body></html>
