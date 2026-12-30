@@ -66,7 +66,6 @@ figcaption b,.cap b{display:block;color:var(--ink);font-size:20px;line-height:1.
 .gap{margin-top:32px}
 .sub{margin:44px 0 18px}
 .gapped{gap:clamp(16px,2.4vw,36px)!important;margin-bottom:0!important}
-.stack img+img{margin-top:8px}
 .lines{display:grid;gap:36px}
 .lines figure{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6px clamp(20px,2.4vw,36px);align-items:center}
 .lines figcaption{padding:0}
@@ -78,8 +77,14 @@ figcaption b,.cap b{display:block;color:var(--ink);font-size:20px;line-height:1.
 .one .rail figure{flex-basis:100%}
 .show+.two,.show+.cap{margin-top:36px}
 .one+.cap{margin-top:14px}
+.stack{display:grid}
+.stack img{grid-area:1/1;opacity:0;transition:opacity .7s}
+.stack img.on{opacity:1}
+.hero .stack{align-self:end}
 .move{display:flex;align-items:center;gap:14px;margin-top:16px}
 .move button{width:48px;height:48px;padding:0;font-size:26px;line-height:1}
+.move .halt{margin-left:auto}
+.move .halt svg{display:block;margin:auto;width:18px;height:18px;fill:currentColor}
 .move span{min-width:4.5em;text-align:center;color:var(--dim);font-variant-numeric:tabular-nums}
 .all h4+p{margin:0 0 10px;color:var(--dim)}
 .tell h2{margin:0!important}
@@ -109,7 +114,7 @@ figcaption b,.cap b{display:block;color:var(--ink);font-size:20px;line-height:1.
 @keyframes glint{0%,90%,97%,to{opacity:0}
 91%,96%{opacity:1}}
 #drop:hover .glint,#drop.over .glint,#drop.open .glint{opacity:1;animation:none}
-@media(prefers-reduced-motion:reduce){.lift{transition:none}
+@media(prefers-reduced-motion:reduce){.lift,.stack img{transition:none}
 .glint{animation:none}}
 .files{margin:22px 0 0;padding:0;list-style:none}
 .files li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}

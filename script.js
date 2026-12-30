@@ -172,6 +172,17 @@ addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('
 $('risk').onchange = draw;
 for (const n of document.querySelectorAll('input[name=radio]')) n.onchange = () => { history.replaceState(null, '', '#' + n.value); choose(n.value); };
 for (const n of document.querySelectorAll('.go')) n.onclick = () => $('work').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+/* Pictures that change by themselves: only the ones on screen, never under the mouse or keyboard, and one button stops them all. */
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), halts = []; let still = calm.matches;
+const hold = on => { still = on; for (const b of halts) { b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="' + (on ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z') + '"/></svg>'; b.setAttribute('aria-label', on ? 'Play the pictures' : 'Stop the pictures'); } };
+const auto = (box, every, step) => {
+  let wait = every, seen = false, over = false;
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }, { threshold: .5 }).observe(box);
+  box.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; }); box.addEventListener('pointerleave', () => { over = false; });
+  setInterval(() => { if (still || !seen || over || document.hidden || box.querySelector(':focus-visible')) return; if ((wait -= 250) <= 0) { wait = every; step(); } }, 250);
+  return ms => { wait = Math.max(wait, ms); };
+};
+for (const s of document.querySelectorAll('.stack')) { let n = 0; auto(s, 2500, () => { s.children[n].className = ''; n = (n + 1) % s.children.length; s.children[n].className = 'on'; }); }
 for (const show of document.querySelectorAll('.show')) {
   const rail = show.firstElementChild, slides = [...rail.children], bar = el('div', 'move', ''), where = el('span', '', ''), back = el('button', '', '\u2039'), next = el('button', '', '\u203a');
   let at = 0, aim = -1, timer = 0;
@@ -181,11 +192,14 @@ for (const show of document.querySelectorAll('.show')) {
   const seen = () => Math.max(1, Math.floor((rail.clientWidth + 30) / (slides[0].offsetWidth || 1e9))), stops = () => slides.length - seen() + 1;      /* how many fit side by side */
   const write = () => { const n = seen(); where.textContent = (at + 1) + (n > 1 ? '-' + (at + n) : '') + ' of ' + slides.length; };
   const go = n => { at = aim = (n + stops()) % stops(); write(); rail.scrollTo({ left: left(at), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
-  back.onclick = () => go(at - 1); next.onclick = () => go(at + 1);
-  rail.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
+  const later = auto(show, 4000, () => go(at + 1)), halt = el('button', 'halt', ''); halt.type = 'button'; halts.push(halt); halt.onclick = () => hold(!still);
+  back.onclick = () => { later(12000); go(at - 1); }; next.onclick = () => { later(12000); go(at + 1); };
+  for (const e of ['touchstart', 'wheel']) rail.addEventListener(e, () => later(12000), { passive: true });
+  rail.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); later(12000); go(at + d); } };
   const settle = () => { at = slides.slice(0, stops()).reduce((b, _, n) => Math.abs(left(n) - rail.scrollLeft) < Math.abs(left(b) - rail.scrollLeft) - 1 ? n : b, 0); write(); };
   rail.onscroll = () => { clearTimeout(timer); timer = setTimeout(() => { aim = -1; settle(); }, 160); if (aim < 0) settle(); };
-  bar.append(back, where, next); show.append(bar); new ResizeObserver(() => { at = Math.min(at, stops() - 1); write(); }).observe(rail);
+  bar.append(back, where, next, halt); show.append(bar); new ResizeObserver(() => { at = Math.min(at, stops() - 1); write(); }).observe(rail);
 }
+hold(still);
 addEventListener('hashchange', () => choose(location.hash.slice(1)));
 choose(location.hash.slice(1));
